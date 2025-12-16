@@ -1,0 +1,210 @@
+/* ===== AUTH PAGE STYLES (index.html) ===== */
+
+/* ===== MAIN CONTAINER ===== */
+.center-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+@media (max-width: 480px) {
+  .center-wrap {
+    padding: 16px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .center-wrap {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+/* ===== LEFT COLUMN (Logo & Brand) ===== */
+.left-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .left-column {
+    gap: 12px;
+  }
+}
+
+.logo-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 40px rgba(9, 164, 73, 0.15);
+}
+
+.logo-circle svg {
+  width: 48px;
+  height: 48px;
+  fill: white;
+}
+
+@media (max-width: 480px) {
+  .logo-circle {
+    width: 80px;
+    height: 80px;
+  }
+
+  .logo-circle svg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.brand-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.brand-tag {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 28px;
+  }
+
+  .brand-tag {
+    font-size: 14px;
+  }
+}
+
+/* ===== RIGHT COLUMN (Auth Card) ===== */
+.right-column {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .right-column {
+    width: 100%;
+  }
+}
+
+/* ===== AUTH CARD ===== */
+.auth-card {
+  background: var(--bg-primary);
+  width: 100%;
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  gap: 8px;
+  background: var(--bg-tertiary);
+  padding: 6px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 14px;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 480px) {
+  .tabs {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .tab {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+/* ===== FORM ROWS ===== */
+.form-row {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    margin-bottom: 12px;
+  }
+}
+
+/* ===== AUTH NOTE ===== */
+.auth-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 480px) {
+  .auth-note {
+    font-size: 14px;
+  }
+}
+
+/* ===== HIDDEN REGISTER SECTION ===== */
+.register-hidden {
+  display: none !important;
+}
+
+/* ===== LINK MUTED (Sign up/Login link) ===== */
+.link-muted {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.link-muted:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .link-muted {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+}

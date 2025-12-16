@@ -1,0 +1,57 @@
+mutation CreateFoodWasteListing(
+    $producerId: UUID!,
+    $availabilityDate: Date!,
+    $deliveryAvailable: Boolean,
+    $description: String,
+    $expiryDate: Date,
+    $foodWasteType: String!,
+    $pickupAvailable: Boolean!,
+    $quantityKg: Float!,
+    $storageConditions: String
+) @auth(level: USER) {
+    foodWasteListing_insert(
+        data: {
+            producerId: $producerId,
+            availabilityDate: $availabilityDate,
+            deliveryAvailable: $deliveryAvailable,
+            description: $description,
+            expiryDate: $expiryDate,
+            foodWasteType: $foodWasteType,
+            pickupAvailable: $pickupAvailable,
+            quantityKg: $quantityKg,
+            storageConditions: $storageConditions
+        }
+    )
+}
+
+query GetFoodWasteListingsByProducer($producerId: UUID!) @auth(level: USER) {
+    foodWasteListings(where: { producerId: { eq: $producerId } }) {
+        id
+        availabilityDate
+        createdAt
+        deliveryAvailable
+        description
+        expiryDate
+        foodWasteType
+        pickupAvailable
+        quantityKg
+        storageConditions
+    }
+}
+
+mutation UpdateFoodWasteRequestStatus($id: UUID!, $status: String!) @auth(level: USER) {
+    foodWasteRequest_update(key: { id: $id }, data: { status: $status })
+}
+
+query GetFoodWasteRequestsByFarm($farmId: UUID!) @auth(level: USER) {
+  foodWasteRequests(where: {farmId: {eq: $farmId}}) {
+    id
+    farmId
+    foodWasteListingId
+    farmerNotes
+    producerNotes
+    requestDate
+    requestedQuantityKg
+    status
+  }
+}

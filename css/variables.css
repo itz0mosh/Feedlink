@@ -1,0 +1,421 @@
+/* ===== FEEDLINK DESIGN SYSTEM - SHARED VARIABLES & GLOBALS ===== */
+
+/* ===== COLOR VARIABLES ===== */
+:root {
+  --accent: #09a449;
+  --accent-dark: #067935;
+  --accent-light: #ecfdf3;
+  --text-primary: #0b1220;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f5f7;
+  --border: #e5e7eb;
+}
+
+/* ===== SHADOW VARIABLES ===== */
+:root {
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== SPACING VARIABLES ===== */
+:root {
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+}
+
+/* ===== BORDER RADIUS VARIABLES ===== */
+:root {
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-full: 50%;
+}
+
+/* ===== GLOBAL RESETS ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 28px;
+}
+h2 {
+  font-size: 24px;
+}
+h3 {
+  font-size: 20px;
+}
+h4 {
+  font-size: 18px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+.small {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* ===== SVG DEFAULTS ===== */
+svg {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+/* ===== FORM ELEMENTS ===== */
+input[type='email'],
+input[type='password'],
+input[type='text'],
+input[type='url'],
+input[type='tel'],
+input[type='number'],
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(9, 164, 73, 0.1);
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+/* ===== BUTTONS ===== */
+button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-primary,
+button.primary {
+  background: var(--accent);
+  color: white;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  width: 100%;
+}
+
+.btn-primary:hover,
+button.primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-secondary,
+button.secondary {
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-secondary:hover,
+button.secondary:hover {
+  background: var(--bg-tertiary);
+}
+
+.btn-green {
+  background: var(--accent);
+  color: white;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  width: 100%;
+  font-weight: 600;
+}
+
+.btn-green:hover {
+  background: var(--accent-dark);
+}
+
+/* ===== CARDS & PANELS ===== */
+.card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.panel {
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+/* Mobile: 0px - 479px (default) */
+/* Tablet: 480px - 767px */
+/* Desktop: 768px - 1023px */
+/* Large Desktop: 1024px+ */
+
+@media (max-width: 480px) {
+  body {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  h3 {
+    font-size: 18px;
+  }
+  h4 {
+    font-size: 16px;
+  }
+
+  label {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  input[type='email'],
+  input[type='password'],
+  input[type='text'],
+  input[type='url'],
+  input[type='tel'],
+  input[type='number'],
+  select,
+  textarea {
+    padding: 10px;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+  }
+
+  button {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .btn-primary,
+  button.primary {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+  }
+
+  .btn-secondary,
+  button.secondary {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .btn-green {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .panel {
+    padding: 12px;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .small {
+    font-size: 13px;
+  }
+}
+
+/* ===== TOP NAV (brand) ===== */
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: transparent;
+  margin-bottom: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.logo-circle-small {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(9,164,73,0.12);
+}
+
+.logo-circle-small svg { width:20px; height:20px; fill: white; }
+
+.brand-text { font-weight:700; font-size:16px; }
+
+/* Base bottom-nav refinements (icons + labels) */
+.bottom-nav a span { display:block; font-size:12px; margin-top:4px; }
+.bottom-nav a { color: var(--text-secondary); }
+.bottom-nav a.active, .bottom-nav a:hover { color: var(--accent); }
+
+
+@media (min-width: 480px) {
+  input[type='email'],
+  input[type='password'],
+  input[type='text'],
+  input[type='url'],
+  input[type='tel'],
+  input[type='number'],
+  select,
+  textarea {
+    font-size: 14px;
+  }
+}
+
+/* Icon bar variables and responsive placement
+   - Mobile (<=767px): fixed to bottom, full-width floating bar
+   - Tablet/Desktop (>=768px): fixed vertical left sidebar
+*/
+:root {
+  --iconbar-width: 84px; /* left vertical bar width */
+  --iconbar-height-mobile: 68px; /* bottom bar height on mobile */
+}
+
+
+@media (max-width: 767px) {
+  .icon-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    height: var(--iconbar-height-mobile);
+    background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(250,250,250,0.96));
+    border-top: 1px solid rgba(11,18,32,0.06);
+    box-shadow: 0 -6px 18px rgba(2,6,23,0.06);
+    z-index: 1200;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+  }
+
+  /* ensure feed content isn't hidden behind the fixed bottom bar */
+  .feed-grid,
+  .feed-list,
+  main {
+    margin-bottom: calc(var(--iconbar-height-mobile) + 12px);
+  }
+}
+
+@media (min-width: 768px) {
+  .icon-bar {
+    position: fixed;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: var(--iconbar-width);
+    padding: 8px;
+    z-index: 1100;
+    background: transparent;
+    border-radius: 12px;
+  }
+
+  .icon-bar .icon-btn {
+    width: 100%;
+    display: inline-flex;
+    justify-content: center;
+    padding: 10px 6px;
+  }
+
+  /* shift main content so it doesn't sit under the sidebar */
+  .has-icon-sidebar .container {
+    padding-left: calc(var(--iconbar-width) + 36px);
+  }
+}

@@ -1,0 +1,114 @@
+mutation CreateDemoData @transaction @auth(level: PUBLIC, insecureReason: "This mutation is used to seed the database with example data") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "demouser1",
+      email: "demouser1@example.com",
+      userType: "farmer",
+      createdAt: "2024-04-26T12:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "demouser2",
+      email: "demouser2@example.com",
+      userType: "producer",
+      createdAt: "2024-04-26T12:00:00Z"
+    }
+  ])
+  farm_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      address: "123 Main St",
+      animalTypes: ["cow", "pig"],
+      farmName: "Demo Farm 1",
+      createdAt: "2024-04-26T12:00:00Z"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      address: "456 Elm St",
+      animalTypes: ["chicken"],
+      farmName: "Demo Farm 2",
+      createdAt: "2024-04-26T12:00:00Z"
+    }
+  ])
+  producer_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      address: "789 Oak St",
+      businessName: "Demo Producer 1",
+      businessType: "Dairy",
+      createdAt: "2024-04-26T12:00:00Z"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      address: "101 Pine St",
+      businessName: "Demo Producer 2",
+      businessType: "Eggs",
+      createdAt: "2024-04-26T12:00:00Z"
+    }
+  ])
+  foodWasteListing_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440000",
+      producerId: "750e8400-e29b-41d4-a716-446655440000",
+      availabilityDate: "2024-05-01",
+      createdAt: "2024-04-26T12:00:00Z",
+      deliveryAvailable: true,
+      foodWasteType: "Expired Milk",
+      pickupAvailable: true,
+      quantityKg: 50.0
+    },
+    {
+      id: "850e8400-e29b-41d4-a716-446655440001",
+      producerId: "750e8400-e29b-41d4-a716-446655440001",
+      availabilityDate: "2024-05-05",
+      createdAt: "2024-04-26T12:00:00Z",
+      deliveryAvailable: false,
+      foodWasteType: "Cracked Eggs",
+      pickupAvailable: true,
+      quantityKg: 25.0
+    }
+  ])
+  foodWasteRequest_insertMany(data: [
+    {
+      id: "950e8400-e29b-41d4-a716-446655440000",
+      farmId: "650e8400-e29b-41d4-a716-446655440000",
+      foodWasteListingId: "850e8400-e29b-41d4-a716-446655440000",
+      requestDate: "2024-04-27T12:00:00Z",
+      requestedQuantityKg: 30.0,
+      status: "pending"
+    },
+    {
+      id: "950e8400-e29b-41d4-a716-446655440001",
+      farmId: "650e8400-e29b-41d4-a716-446655440001",
+      foodWasteListingId: "850e8400-e29b-41d4-a716-446655440001",
+      requestDate: "2024-04-28T12:00:00Z",
+      requestedQuantityKg: 15.0,
+      status: "accepted"
+    }
+  ])
+  review_insertMany(data: [
+    {
+      id: "a50e8400-e29b-41d4-a716-446655440000",
+      foodWasteRequestId: "950e8400-e29b-41d4-a716-446655440000",
+      reviewedId: "550e8400-e29b-41d4-a716-446655440001",
+      reviewerId: "550e8400-e29b-41d4-a716-446655440000",
+      comment: "Great experience!",
+      rating: 5,
+      createdAt: "2024-04-29T12:00:00Z"
+    },
+    {
+      id: "a50e8400-e29b-41d4-a716-446655440001",
+      foodWasteRequestId: "950e8400-e29b-41d4-a716-446655440001",
+      reviewedId: "550e8400-e29b-41d4-a716-446655440000",
+      reviewerId: "550e8400-e29b-41d4-a716-446655440001",
+      comment: "Good service.",
+      rating: 4,
+      createdAt: "2024-04-30T12:00:00Z"
+    }
+  ])
+}

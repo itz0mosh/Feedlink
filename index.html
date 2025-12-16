@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Feedlink — Login</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/auth.css">
+  </head>
+  <body>
+    <div class="center-wrap">
+      <div class="left-column">
+        <div class="logo-circle" aria-hidden>
+          <!-- simple leaf icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C7.03 2 4 6 4 10.5 4 16 9.6 21 12 21s8-4.5 8-10.5S16.97 2 12 2zm0 2.5c2 0 4 1.5 5 3.5-1 0-3.5 0-5 1.5C11 10 8 10 6 9.5 8 6.5 9.5 4.5 12 4.5z"/></svg>
+        </div>
+        <div class="brand-title">FeedLink</div>
+        <div class="brand-tag">Connecting waste to worth</div>
+      </div>
+
+      <div class="right-column">
+        <div class="auth-card">
+          <div class="tabs" role="tablist">
+            <div id="tab-login" class="tab active" role="tab">Login</div>
+            <div id="tab-register" class="tab" role="tab">Register</div>
+          </div>
+
+          <div id="loginPanel" class="form-row">
+            <form id="loginForm">
+              <div class="form-row">
+                <label class="small">Email</label>
+                <input id="loginEmail" placeholder="you@example.com" type="email" required />
+              </div>
+              <div class="form-row">
+                <label class="small">Password</label>
+                <input id="loginPassword" placeholder="••••••••" type="password" required />
+              </div>
+              <div class="form-row">
+                <button class="primary" type="submit">Sign In</button>
+              </div>
+              <div class="link-muted"><a href="#">Forgot password?</a></div>
+            </form>
+          </div>
+
+          <div id="registerPanel" class="form-row" style="display:none;">
+            <form id="registerForm">
+              <div class="form-row">
+                <label class="small">Full name</label>
+                <input id="regName" placeholder="Your full name" type="text" required />
+              </div>
+              <div class="form-row">
+                <label class="small">Email</label>
+                <input id="regEmail" placeholder="you@example.com" type="email" required />
+              </div>
+              <div class="form-row">
+                <label class="small">Password</label>
+                <input id="regPassword" placeholder="Create a password" type="password" required />
+              </div>
+              <div class="form-row">
+                <button class="primary" type="submit">Create account</button>
+              </div>
+            </form>
+          </div>
+        </div>
+          <p class="link-muted auth-note">After signing in, you'll be able to customize your feed and enable 2FA.</p>
+      </div>
+    </div>
+
+    <!-- Firebase SDKs (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js"></script>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      // Tab switching
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const loginPanel = document.getElementById('loginPanel');
+      const registerPanel = document.getElementById('registerPanel');
+      tabLogin.addEventListener('click', ()=>{ tabLogin.classList.add('active'); tabRegister.classList.remove('active'); loginPanel.style.display='block'; registerPanel.style.display='none'; });
+      tabRegister.addEventListener('click', ()=>{ tabRegister.classList.add('active'); tabLogin.classList.remove('active'); loginPanel.style.display='none'; registerPanel.style.display='block'; });
+
+      // Wire up login/register UI
+      document.getElementById('registerForm').addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const name=document.getElementById('regName').value.trim();
+        const email=document.getElementById('regEmail').value.trim();
+        const pw=document.getElementById('regPassword').value;
+        try{await register(email,pw,name);alert('Registered — please check email for verification');location.href='dashboard.html'}catch(err){alert(err.message)}
+      });
+      document.getElementById('loginForm').addEventListener('submit',async (e)=>{
+        e.preventDefault();
+        const email=document.getElementById('loginEmail').value.trim();
+        const pw=document.getElementById('loginPassword').value;
+        try{await login(email,pw);location.href='dashboard.html'}catch(err){alert(err.message)}
+      });
+    </script>
+  </body>
+</html>

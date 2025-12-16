@@ -1,0 +1,60 @@
+type User @table {
+  displayName: String!
+  userType: String!
+  email: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  address: String
+}
+
+type Producer @table {
+  businessName: String!
+  businessType: String!
+  address: String!
+  createdAt: Timestamp!
+  website: String
+  contactPerson: String
+  user: User
+}
+
+type Farm @table {
+  farmName: String!
+  animalTypes: [String!]!
+  address: String!
+  createdAt: Timestamp!
+  farmSize: String
+  contactPerson: String
+  user: User
+}
+
+type FoodWasteListing @table {
+  foodWasteType: String!
+  quantityKg: Float!
+  availabilityDate: Date!
+  pickupAvailable: Boolean!
+  createdAt: Timestamp!
+  description: String
+  storageConditions: String
+  deliveryAvailable: Boolean
+  expiryDate: Date
+  producer: Producer
+}
+
+type FoodWasteRequest @table {
+  requestedQuantityKg: Float!
+  requestDate: Timestamp!
+  status: String!
+  farmerNotes: String
+  producerNotes: String
+  farm: Farm
+  foodWasteListing: FoodWasteListing
+}
+
+type Review @table {
+  rating: Int!
+  createdAt: Timestamp!
+  comment: String
+  reviewer: User
+  reviewed: User
+  foodWasteRequest: FoodWasteRequest
+}
